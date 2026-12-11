@@ -6,6 +6,7 @@ import { runInteractiveMenu } from './menu.js'
 import { runCiInitCommand } from './ci.js'
 import {
 	runBuildCommand,
+	runInternalNotesCommand,
 	runDoctorCommand,
 	runNotesCommand,
 	runPromoteCommand,
@@ -27,6 +28,7 @@ Uso:
   release-kit doctor [--channel] [--platform] [--deep]
   release-kit version <patch|minor|major|x.y.z> [--push]
   release-kit notes [--version] [--edit]
+  release-kit internal-notes --channel <c> --platform <android|ios> --version X.Y.Z <--build-number N|--preflight>
   release-kit build --channel <c> --platform <android|ios> [--cloud]
   release-kit submit --channel <c> [--latest|--path <arquivo>]
   release-kit ship --channel <c> --platform <android|ios>
@@ -87,6 +89,9 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<void
 		}
 		case 'notes':
 			result = runNotesCommand(flags)
+			break
+		case 'internal-notes':
+			result = await runInternalNotesCommand(flags)
 			break
 		case 'build':
 			result = runBuildCommand(flags)

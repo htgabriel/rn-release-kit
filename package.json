@@ -1,6 +1,6 @@
 {
   "name": "@htgabriel/release-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Orquestrador de release reutilizável para apps Expo/EAS: setup guiado de credenciais, build/submit locais, versão, notas, App Review, rollout e OTA.",
   "license": "MIT",
   "type": "module",
