@@ -64,3 +64,23 @@ v0.x — extraído do release kit interno do Olho no Lance. Os clientes de App S
 ## Licença
 
 MIT
+
+### Notas pt-BR da faixa de testes
+
+O comando abaixo só altera as notas de um build **já enviado**, sem reupload, App Review, atualização OTA ou promoção. Use o número do build EAS exato enviado; nunca calcule pelo último da lista. Os arquivos continuam em `<notesDir>/<version>/pt-BR.ios.txt` / `pt-BR.play.txt`.
+
+~~~sh
+# Antes do build: valida versão/arquivo e confirma acesso de leitura ao app/faixa.
+release-kit internal-notes --channel production --platform ios \
+  --version 1.1.3 --confirm-version 1.1.3 --preflight
+# Depois do envio: espera o build iOS aparecer VALID no TestFlight, sem refazer upload.
+release-kit internal-notes --channel production --platform ios \
+  --version 1.1.3 --confirm-version 1.1.3 --build-number 194
+# Play: use o versionCode devolvido pelo EAS para o AAB enviado à faixa internal.
+release-kit internal-notes --channel production --platform android \
+  --version 1.1.3 --confirm-version 1.1.3 --build-number 159
+~~~
+
+- `--dry-run` é offline: valida a entrada/configuração e o arquivo, sem consultar credenciais. `--preflight` usa as mesmas credenciais de loja do kit (`ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_PATH` ou `ASC_KEY_P8_CONTENT`; `GOOGLE_PLAY_JSON_KEY` ou `GOOGLE_PLAY_JSON_CONTENT`). Confirma autenticação e leitura, **não** garante permissão para editar. A chave de upload do EAS não fica automaticamente disponível para este comando.
+- No TestFlight, usa app, plataforma iOS, versão e build number; edita só [Beta Build Localizations](https://developer.apple.com/documentation/appstoreconnectapi/beta-build-localizations). Não altera notas da App Store. Se a Apple ainda está processando, tente novamente só este comando com o mesmo número.
+- No Play, a API identifica o artefato pelo `versionCode`, não pela string da versão. Fixe o número recebido do envio, na mesma execução ou recibo. Só atualiza a única entrada `completed` da faixa literal `internal` com aquele código exclusivo, preservando o estado e os outros idiomas. Cria e valida um [edit](https://developers.google.com/android-publisher/edits), não o envia para revisão e não cancela revisão em andamento. Notas podem ficar pendentes no Console; não tente contornar uma recusa mudando parâmetros de revisão. Não execute em paralelo com outras edições do mesmo app pela mesma conta de serviço.

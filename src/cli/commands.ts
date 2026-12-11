@@ -3,6 +3,7 @@ import { loadContextAndConfig } from './resolve.js'
 import { printDoctorReport, requireDoctorPass, runDoctor } from '../doctor/run.js'
 import { bumpVersion } from '../release/version.js'
 import { draftAndEditNotes } from '../release/notes.js'
+import { internalNotes } from '../release/internal-notes.js'
 import { buildRelease } from '../release/build.js'
 import { submitRelease } from '../release/submit.js'
 import { shipRelease } from '../release/ship.js'
@@ -136,5 +137,15 @@ export function runUpdateCommand(flags: ParsedFlags) {
 		platform: flags.platform ?? 'all',
 		iKnowThisIsProduction: flags.iKnowThisIsProduction,
 		confirmVersion: flags.confirmVersion,
+	})
+}
+
+export function runInternalNotesCommand(flags: ParsedFlags) {
+	const { ctx, config } = loadContextAndConfig(flags)
+	if (flags.latest || flags.path || flags.buildId) fail('Este comando não aceita --latest, --path nem --build-id.')
+	return internalNotes(ctx, config, {
+		channel: requireChannel(flags), platform: requirePlatform(flags),
+		version: flags.version, buildNumber: flags.buildNumber,
+		confirmVersion: flags.confirmVersion, preflight: flags.preflight,
 	})
 }

@@ -16,6 +16,8 @@ export interface ParsedFlags {
 	message?: string
 	deep?: boolean
 	buildId?: string
+	buildNumber?: string
+	preflight?: boolean
 	skipDoctor?: boolean
 	allowToolchainDrift?: boolean
 	iKnowThisIsProduction?: boolean
@@ -54,6 +56,8 @@ export function parseCliArgs(argv: string[]): ParsedArgs {
 			message: { type: 'string' },
 			deep: { type: 'boolean' },
 			'build-id': { type: 'string' },
+			'build-number': { type: 'string' },
+			preflight: { type: 'boolean' },
 			'skip-doctor': { type: 'boolean' },
 			'allow-toolchain-drift': { type: 'boolean' },
 			'i-know-this-is-production': { type: 'boolean' },
@@ -86,6 +90,8 @@ export function parseCliArgs(argv: string[]): ParsedArgs {
 			message: values.message,
 			deep: values.deep,
 			buildId: values['build-id'],
+			buildNumber: values['build-number'],
+			preflight: values.preflight,
 			skipDoctor: values['skip-doctor'],
 			allowToolchainDrift: values['allow-toolchain-drift'],
 			iKnowThisIsProduction: values['i-know-this-is-production'],
